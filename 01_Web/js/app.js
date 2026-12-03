@@ -113,10 +113,10 @@ function evalView(sid,fromNav){
       const r=resMap[k]; if(!r) return '';
       const arr=fields[k];
       const bads=arr.filter(x=>x==='bad').length, warns=arr.filter(x=>x==='warn').length;
-      let verdict='solide', vc='var(--green)';
-      if(bads>warns){verdict='kritisch'; vc='var(--red)';}
-      else if(bads||warns){verdict='verbesserungswürdig'; vc='var(--amber)';}
-      return `<tr><td>${r.name}</td><td style="color:${vc}">${verdict}</td><td style="font-size:.85rem">${bads||warns? (bads?bads+' kritische ':'')+(warns?warns+' abweichende ':'')+'Entscheidungen' : 'im Rahmen der Handbuchlinie'}</td></tr>`;
+      let verdict='solide', vc='var(--green)', note=r.good;
+      if(bads>warns){verdict='kritisch'; vc='var(--red)'; note=r.bad;}
+      else if(bads||warns){verdict='verbesserungswürdig'; vc='var(--amber)'; note=r.part;}
+      return `<tr><td>${r.name}</td><td style="color:${vc}">${verdict}</td><td style="font-size:.85rem">${note}</td></tr>`;
     }).join('');
   }
 
@@ -129,7 +129,13 @@ function evalView(sid,fromNav){
   <tr><td>Kritische Abweichungen</td><td>${badCount}</td></tr>
   </table>
   ${fieldRows?`<h3>Bewertung nach Handlungsfeldern</h3><table><tr><th>Handlungsfeld</th><th>Bewertung</th><th>Anmerkung</th></tr>${fieldRows}</table>`:''}
-  ${resMap?`<div class="card"><h3>Was du mitnehmen solltest</h3><ul class="timeline" style="margin-left:1.2rem">${Object.keys(fields).map(k=>{const r=resMap[k];return r?`<li><strong>${r.name}:</strong> ${r.txt}</li>`:''}).join('')}</ul></div>`:''}
+  ${resMap?`<div class="card"><h3>Was du mitnehmen solltest</h3><ul class="timeline" style="margin-left:1.2rem">${Object.keys(fields).map(k=>{const r=resMap[k];if(!r)return '';const arr=fields[k];const bads=arr.filter(x=>x==='bad').length,warns=arr.filter(x=>x==='warn').length;const text=bads>=warns&&bads>0?r.bad:(bads||warns?r.part:r.good);return '<li><strong>'+r.name+':</strong> '+text+'</li>';}).join('')}</ul></div>`:''}
+  ${sid==='s1'?`<div class="card"><h3>🏷 Einordnung anhand realer Kommunalfälle</h3>
+    <p style="font-size:.9rem;color:#c9c2ea">So haben echte Kommunen auf vergleichbare Lagen reagiert – prüfe anhand der Auswertung oben, wie weit dein Durchlauf von diesem Verhalten entfernt war:</p>
+    <table><tr><th>Fall</th><th>Zentrale Fakten</th></tr>
+    ${S1_CMP.cases.map(c=>`<tr><td><strong>${c.name}</strong></td><td><ul class="timeline" style="margin:.2rem 0 .2rem 1rem">${c.facts.map(f=>`<li>${f}</li>`).join('')}</ul></td></tr>`).join('')}
+    </table>
+    <p style="font-size:.78rem;color:#7a6fb5">${S1_CMP.sources}</p></div>`:''}
   <div class="card"><h3>Empfehlung für die Nachbesprechung (Kap. 9.2)</h3><ul class="timeline" style="margin-left:1.2rem"><li>Entscheidungen und Konsequenzen im Krisenstab besprechen (Direkt-Nachbesprechung 20–30 Min.)</li><li>Offene Punkte ins Protokoll nach Anhang C</li><li>Maßnahmenliste mit Verantwortlichen und Terminen (Übungsleitung, binnen 10 Arbeitstagen)</li></ul></div>
   <button class="cta" onclick="restart('${sid}')">Übung erneut spielen</button>
   </div>`;
