@@ -13,7 +13,7 @@ function stateOf(id){
 function choose(sid,i){
   const st = stateOf(sid), n = S[sid].nodes[st.cur], o = n.opts[i];
   st.log.push({node:st.cur, q:n.q, day:n.day||'', i:i});
-  st.cur = o.next;
+  st.cur = o.next || n.next;
   render(sid);
 }
 
