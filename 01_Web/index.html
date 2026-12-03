@@ -24,6 +24,8 @@ main{max-width:1000px;margin:0 auto;padding:2rem 1.2rem 4rem}
 .scard{background:#1d1740;border:1px solid #352a6e;border-radius:16px;overflow:hidden;cursor:pointer;transition:.2s;text-decoration:none;color:#eae6f7;display:block}
 .scard:hover{transform:translateY(-4px);border-color:var(--purple)}
 .scard svg{width:100%;height:170px;display:block}
+.sc-card img.media{width:100%;height:170px;object-fit:cover;display:block}
+img.media{max-width:100%;display:block}
 .scard .pad{padding:1.1rem}
 .badge{display:inline-block;font-size:.72rem;padding:.15rem .6rem;border-radius:99px;background:rgba(109,74,255,.3);margin-right:.4rem}
 .step{background:#221a4d;border-left:4px solid var(--purple);border-radius:12px;padding:1.2rem 1.4rem;margin:1rem 0}
@@ -50,7 +52,7 @@ footer{text-align:center;color:#7a6fb5;font-size:.8rem;padding:2rem}
 <header>
 <img src="img/logo.svg" alt="Einherjar Logo">
 <div><h1>EINHERJAR</h1><div class="sub">Krisenstab-Übungsplattform · Gemeinde Ilsede · Projekt Einherjar</div></div>
-<nav><a href="#" onclick="show('welcome',this)">Willkommen</a><a href="#" onclick="show('s1',this)">Übung 1</a><a href="#" onclick="show('s2',this)">Übung 2</a><a href="#" onclick="show('s3',this)">Übung 3</a><a href="#" onclick="show('eval',this)">Auswertung</a></nav>
+<nav><a href="#welcome">Willkommen</a><a href="#s1">Übung 1</a><a href="#s2">Übung 2</a><a href="#s3">Übung 3</a><a href="#eval">Auswertung</a></nav>
 </header>
 <main id="app"></main>
 <footer>Einherjar · In der nordischen Mythologie sind die Einherjar die Krieger, die in Walhalla täglich üben, damit sie am Tag von Ragnarök bereit sind. · interner Einsatz, Version 1.0 (Dezember 2026)</footer>
@@ -66,6 +68,8 @@ function init(){
     desc:'Dienstagvormittag – Tag des Zahlungslaufs mit Kassenabschluss.',
     variant:'Tabletop, 90 Minuten · Krisenstab vollständig',
     svg:'ransom',
+    img:'img/s1_ransom.jpg',
+    credit:'Foto: Wikimedia Commons, Public Domain (Screenshot Lösegeldforderung)',
     brief:'Es ist Dienstag, 10:14 Uhr. Die EDV erhält einen EDR-Alarm (Sophos/Wazuh) auf TS02. Minuten später melden sich erste Nutzer: Dateien auf dem gemeinsamen Laufwerk lassen sich nicht mehr öffnen, Dateiendungen sind verändert. Auf einem Bildschirm im Büroservice erscheint eine Lösegeldforderung. Der Zahlungslauf für heute ist noch nicht abgesetzt, die Kassenabschlusszeit rückt näher.',
     injekt:'Übungsleitung-Injektion: Eine Mitarbeiterin meldet, sie habe gestern eine Rechnung aus einer unbekannten Absenderadresse geöffnet.',
     video:'<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/rMVeLDk4r-I" title="Was ist Ransomware?" allowfullscreen></iframe></div><p style="font-size:.85rem;color:#a99ed6">Video: „What is a Ransomware Attack?“ (Eye on Tech, YouTube). Ergänzend: BSI-Erklärmaterial „Ransomware“ auf bsi.bund.de. Hier kann auch eine echte eigene Videobotschaft des Übungsleiters ergänzt werden.</p>',
@@ -134,9 +138,11 @@ function init(){
     desc:'Brand im Rathaus am Wochenende – am Montag 07:30 ist das Gebäude unbetretbar.',
     variant:'Tabletop, 90 Minuten · Krisenstab + Bauhof + Bürgerservice',
     svg:'fire',
+    img:'img/s2_brand.jpg',
+    credit:'Foto: San Bernardino County Fire, Wikimedia Commons, Public Domain',
     brief:'Sonntagabend: Brand im Rathaus. Das Gebäude ist am Montag 07:30 unbetretbar, der Serverraum nicht erreichbar. Die Außenstelle Gadenstedt ist intakt (DC GS01, GS15 SQL, GS21 Fachanwendungen, GTS01 Terminalserver, OPSI02, veeam02). Rund 90 Beschäftigte stehen vor verschlossenen Türen, der Bürgerverkehr beginnt um 08:00.',
     injekt:'Übungsleitung-Injektion: Die Feuerwehr teilt mit, dass der Serverraum mit Löschwasser in Berührung kam – Zeitrahmen für Zugriff unbekannt.',
-    video:'<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/eyyogKy3tW0" title="Videobotschaft Vorfall" allowfullscreen></iframe></div><p style="font-size:.85rem;color:#a99ed6">Hinweis: Hier ist idealerweise eine echte Videobotschaft der Übungsleitung (z.&nbsp;B. Baurat vor dem Szenario-Rathaus) eingebettet – Field-Placeholder. Nachricht über die Feuerwehr vor Ort kann hier zusätzlich verlinkt werden.</p>',
+    video:'<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/-5j0p3sw8xo" title="Feuerwehr-Einsatz: Brand im Rathaus" allowfullscreen></iframe></div><p style="font-size:.85rem;color:#a99ed6">Lagemeldung: Feuerwehr im Einsatz am brennenden Rathaus (Einsatzvideos der Feuerwehr Eschweiler, YouTube). Für die Übung kann zusätzlich eine eigene Videobotschaft der Übungsleitung ergänzt werden.</p>',
     tasks:`<ul class="tasks">
       <li><strong>Wiederanlauf-Reihenfolge</strong> nach Kap. 7.2: Welche Kerndienste lassen sich aus Gadenstedt versorgen, was muss aus Backups (veeam02) neu aufgebaut werden?</li>
       <li><strong>Ersatzarbeitsplätze</strong> organisieren: Gadenstedt (~30 Plätze), Bauhof-Büro (8 Plätze) – Baurat/Gebäude (Kap. 6.4)</li>
@@ -168,7 +174,7 @@ function init(){
           {t:'Bürgerdienst komplett für die Woche absagen', d:'Stillstand.', good:false, next:'mX',
            fb:'Für Passanten, Standesamtstermine und Sozialleistungen bricht alles weg. Der minimale Notbetrieb ist Pflicht, nicht Kür.'},
           {t:'Bürger warten lassen bis zum Serverraum-Zugriff (Frist unklar), dazwischen virtuelle Termine', d:'Blockade abwarten.', good:false, next:'mX',
-           fb:'Die Löschwassersituation macht den Zeitrahmen unplanbar – ein Buffet auf unbestimmte Zeit ist keine organisation. Lösung.'}]
+           fb:'Die Löschwassersituation macht den Zeitrahmen unplanbar – Warten auf unbestimmte Zeit ist keine organisierte Lösung.'}]
       },
       mD:{q:'Injektion: Die Kassenführung meldet – bargeldlose Zahlungen funktionieren nicht, da Kassenserver im Rathaus stehen. Standesamt hat heute 2 Trauungen. Entscheidung?',
         opts:[
@@ -200,7 +206,7 @@ function init(){
       },
       mX:{q:'Rückbesinnung: Was ist jetzt die wichtigste Einzelmaßnahme?',
         opts:[
-          {t:'Belegschaft organisieren und Wiederanlauf nach RTO-Liste starten', d:'Zurück auf Kurs.', good:true, next:'mB2', fb:'Gute Korrektur – das Proper-Laufwerk Back on track.'},
+          {t:'Belegschaft organisieren und Wiederanlauf nach RTO-Liste starten', d:'Zurück auf Kurs.', good:true, next:'mB2', fb:'Gute Korrektur – back on track.'},
           {t:'Warten auf Gebäudeklärung', d:'Passivität.', good:false, next:'mB2', fb:'Passivität verlängert den Ausfall unnötig. Wiederanlauf beginnt mit dem, was da ist: Gadenstedt.'}]
       },
       done:{final:true}
@@ -212,9 +218,11 @@ function init(){
     desc:'Stromausfall im Rathaus bei laufendem Betrieb – parallel Brandgeruch im Treppenhaus.',
     variant:'Laufender Betrieb, 60–90 Minuten · Krisenstab + Bauhof',
     svg:'power',
+    img:'img/s3_server.jpg',
+    credit:'Foto: BalticServers (CC BY-SA 3.0), Wikimedia Commons',
     brief:'Donnerstag 10:20: Stromausfall im gesamten Rathaus. USV überbrückt (geschätzte Haltezeit 20 Minuten). Parallel meldet eine Sachbearbeiterin Brandgeruch im Treppenhaus. Kritisch: Die technische Brandalarmierung ist NICHT verknüpft – GISBO alarmiert nur manuell über die Alarmierungs-PCs, die mit dem Strom ausfallen.',
     injekt:'Übungsleitung-Injektion: Die Netzbetreiberin meldet „Netzstörung, Wiederanlauf frühestens 2 Stunden“. Der Brandgeruch wird stärker.',
-    video:'<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/eyyogKy3tW0" title="Videobotschaft Vorfall" allowfullscreen></iframe></div><p style="font-size:.85rem;color:#a99ed6">Hinweis: Ideal ist hier eine echte Videobotschaft (z.&nbsp;B. Simulation „Innentelefonat“ der Alarmzentrale). Frei verfügbar zusätzlich: BSI-Materialien zur Notfallvorsorge (bsi.bund.de).</p>',
+    video:'<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/z3p2gCPBCnE" title="Was tun bei Stromausfall? (BBK)" allowfullscreen></iframe></div><p style="font-size:.85rem;color:#a99ed6">Hintergrund: „Was tun bei Stromausfall?“ – offizielles Erklärvideo des Bundesamts für Bevölkerungsschutz und Katastrophenhilfe (BBK, YouTube). Ergänzend: „USV: Wofür brauche ich eine unterbrechungsfreie Stromversorgung?“ (Medialine Group).</p>',
     tasks:`<ul class="tasks">
       <li><strong>Priorisierte Herunterfahrreihenfolge</strong> festlegen (AD01/AD02, S15/GS15 SQL, S07 H&H, S23 DMS) – IT-Koordination (Kap. 6.2)</li>
       <li><strong>Manuelle Alarmierung</strong> ohne PC/Netz/Telefonie sicherstellen: Hilferuf-Kette, Notruf 112, Hausalarm – Baurat/Bauhof/Brandschutz</li>
@@ -290,7 +298,11 @@ const SVGS = {
 };
 
 function stateOf(id){ if(!state[id]) state[id]={cur:S[id].first, log:[]}; return state[id]; }
-function headerSVG(kind){ return SVGS[kind]||SVGS.ransom; }
+function mediaFor(sid){
+  const s=S[sid];
+  return `<img class="media" src="${s.img}" alt="${s.title}" style="width:100%;border-radius:12px;margin:0.6rem 0;display:block">`
+       + `<p style="font-size:.7rem;color:#7a6fb5;margin:-0.4rem 0 0.8rem">${s.credit}</p>`;
+}
 
 function viewWelcome(){ return `
 <div class="hero">
@@ -299,7 +311,7 @@ function viewWelcome(){ return `
 <p>Hier kannst du alle drei Basisszenarien aus Kapitel 9.1 des IT-Notfallhandbuchs (Bifröst v0.4) digital durchspielen: Zu jeder Lage erhältst du Entscheidungsoptionen. Deine Wahl bestimmt den weiteren Verlauf – und am Ende zeigt die Auswertung, welchen Weg du eingeschlagen hast und welche Folgen er gehabt hätte.</p>
 </div>
 <div class="sc-cards">
-${['s1','s2','s3'].map(k=>{const s=S[k];return `<a class="scard" href="#" onclick="show('${k}',this)">${headerSVG(s.svg)}<div class="pad"><span class="badge">${s.num}</span><span class="badge">${s.variant.split('·')[0]}</span><h3>${s.title}</h3><p style="font-size:.9rem;color:#b8aee8;margin-top:.4rem">${s.desc}</p></div></a>`}).join('')}
+${['s1','s2','s3'].map(k=>{const s=S[k];return `<a class="scard" href="#${k}"><img class="media" src="${s.img}" alt="${s.title}"><div class="pad"><span class="badge">${s.num}</span><span class="badge">${s.variant.split('·')[0]}</span><h3>${s.title}</h3><p style="font-size:.9rem;color:#b8aee8;margin-top:.4rem">${s.desc}</p></div></a>`}).join('')}
 </div>
 <div class="card"><h3>So läuft eine Übung ab (Standardablauf, Kap. 9.2)</h3><ol class="timeline" style="margin-left:1.2rem"><li>Vorbereitung &amp; Einladung mit Rollenkarten (Übungsleitung M. Brecht)</li><li>Briefing: real entscheiden, protokollieren</li><li>Simulation: Entscheidungen nach Kap. 6–8, Injektionen durch die Übungsleitung</li><li>Protokoll nach Anhang C, Direkt-Nachbesprechung, Auswertung binnen 10 Arbeitstagen</li></ol></div>
 `;}
@@ -310,7 +322,7 @@ function nodeHTML(sid){
   const n=S[sid].nodes[st.cur];
   return `<div class="card"><span class="badge">${s.num}</span><span class="badge">${s.variant}</span><h2 style="margin:.6rem 0">${s.title}</h2></div>
   <div class="step"><strong>📄 Lagebild:</strong><br>${s.brief}</div>
-  ${headerSVG(s.svg)}
+  ${mediaFor(sid)}
   <div class="card">${s.video}</div>
   <div class="card"><h3>📋 Ausführliche Aufgabenstellung</h3>${s.tasks}<p><strong>Angesprochene Krisenstab-Funktionen:</strong><br>${s.roles.map(r=>`<span class="role-tag">${r}</span>`).join(' ')}</p></div>
   ${st.log.length?`<div class="step" style="border-color:var(--amber)"><strong>⚠️ Injektion / Ereignis:</strong><br>${s.injekt}</div>`:''}
@@ -340,7 +352,7 @@ function evalView(sid,fromNav){
     return m[l.node]||'Abweichung vom Handbuch mit Folgeauswirkungen.';
   });
   return `<div class="card"><span class="badge">${s.num}</span><h2 style="margin:.6rem 0">Auswertung: ${s.title}</h2></div>
-  ${headerSVG(s.svg)}
+  ${mediaFor(sid)}
   <div class="step"><h3 style="color:${color}">${headline}</h3><p>${story}</p>
   ${total?`<table><tr><th>Kriterium</th><th>Ergebnis</th></tr>
   <tr><td>Treffsicherheit der Entscheidungen</td><td>${goodCount}/${total} ${goodCount===total?'<span class="ok">✓</span>':''}</td></tr>
@@ -356,7 +368,7 @@ function restart(sid){ state[sid]=null; render(sid); }
 
 /* ---------- router ---------- */
 const SECTIONS=['welcome','s1','s2','s3','eval'];
-function show(id,el){ location.hash=id; }
+function show(id){ location.hash=id; }
 function render(sid){
   const app=document.getElementById('app');
   document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));
