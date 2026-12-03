@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="24" fill="#6d4aff"/>
+  <g stroke="#ffffff" stroke-width="6" fill="none" stroke-linecap="round">
+    <!-- Helm mit Flügel (Einherjar) -->
+    <path d="M40 70 Q40 38 64 34 Q88 38 88 70"/>
+    <path d="M64 34 L64 24"/>
+    <path d="M46 52 Q30 44 24 30 Q40 34 50 46" fill="#ffffff" stroke="none"/>
+    <path d="M82 52 Q98 44 104 30 Q88 34 78 46" fill="#ffffff" stroke="none"/>
+    <!-- Augen -->
+    <circle cx="54" cy="64" r="4" fill="#ffffff" stroke="none"/>
+    <circle cx="74" cy="64" r="4" fill="#ffffff" stroke="none"/>
+    <!-- Mund -->
+    <path d="M58 76 L70 76"/>
+  </g>
+</svg>

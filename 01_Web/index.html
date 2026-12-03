@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Einherjar – Krisenstab-Übungsplattform | Gemeinde Ilsede</title>
+<style>
+:root{--purple:#6d4aff;--dark:#16112b;--darker:#0e0a1f;--amber:#ffb347;--red:#e05252;--green:#3aa76d;}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--darker);color:#eae6f7;line-height:1.6}
+header{background:linear-gradient(135deg,#1c1440 0%,#2a1d66 60%,#3b2a8f 100%);padding:1rem 2rem;display:flex;align-items:center;gap:1rem;border-bottom:2px solid var(--purple)}
+header img{height:56px;width:56px}
+header h1{font-size:1.35rem}
+header .sub{font-size:.8rem;color:#b8aee8;font-weight:400}
+nav{margin-left:auto;display:flex;gap:.6rem}
+nav a{color:#eae6f7;text-decoration:none;padding:.4rem .9rem;border-radius:8px;font-size:.9rem;transition:.2s}
+nav a:hover,nav a.active{background:rgba(109,74,255,.35)}
+main{max-width:1000px;margin:0 auto;padding:2rem 1.2rem 4rem}
+.hero{text-align:center;padding:3rem 1rem}
+.hero h2{font-size:2.2rem;background:linear-gradient(90deg,#fff,#b8a3ff);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:1rem}
+.hero p{max-width:720px;margin:0 auto 1.2rem;color:#c9c2ea}
+.card{background:#1d1740;border:1px solid #352a6e;border-radius:16px;padding:1.4rem;margin:1.2rem 0}
+.sc-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem;margin-top:1.5rem}
+.scard{background:#1d1740;border:1px solid #352a6e;border-radius:16px;overflow:hidden;cursor:pointer;transition:.2s;text-decoration:none;color:#eae6f7;display:block}
+.scard:hover{transform:translateY(-4px);border-color:var(--purple)}
+.scard svg{width:100%;height:170px;display:block}
+.scard .pad{padding:1.1rem}
+.badge{display:inline-block;font-size:.72rem;padding:.15rem .6rem;border-radius:99px;background:rgba(109,74,255,.3);margin-right:.4rem}
+.step{background:#221a4d;border-left:4px solid var(--purple);border-radius:12px;padding:1.2rem 1.4rem;margin:1rem 0}
+.role-tag{display:inline-block;font-size:.75rem;background:#2c2160;border:1px solid #4d3d99;border-radius:6px;padding:.15rem .55rem;margin:.15rem .2rem}
+.opt{display:block;width:100%;text-align:left;background:#2a2058;border:1px solid #443680;color:#eae6f7;padding:.9rem 1.1rem;border-radius:10px;margin:.5rem 0;cursor:pointer;font-size:.95rem;transition:.15s}
+.opt:hover{border-color:var(--purple);background:#33266b}
+.opt small{display:block;color:#a99ed6;margin-top:.2rem}
+button.cta{background:var(--purple);color:#fff;border:none;padding:.8rem 1.6rem;border-radius:10px;font-size:1rem;cursor:pointer;font-weight:600}
+button.cta:hover{filter:brightness(1.15)}
+.video{position:relative;padding-bottom:56.25%;height:0;margin:1rem 0;border-radius:12px;overflow:hidden}
+.video iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+ul.tasks{margin:.6rem 0 .6rem 1.2rem}
+ul.tasks li{margin:.3rem 0}
+table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.92rem}
+th,td{border:1px solid #3c2f78;padding:.5rem .7rem;text-align:left}
+th{background:#2c2160}
+footer{text-align:center;color:#7a6fb5;font-size:.8rem;padding:2rem}
+.timeline li{margin:.4rem 0 .4rem 1.2rem}
+.ok{color:var(--green)} .warn{color:var(--amber)} .bad{color:var(--red)}
+@media(max-width:700px){header{flex-wrap:wrap}nav{margin-left:0;width:100%}}
+</style>
+</head>
+<body>
+<header>
+<img src="img/logo.svg" alt="Einherjar Logo">
+<div><h1>EINHERJAR</h1><div class="sub">Krisenstab-Übungsplattform · Gemeinde Ilsede · Projekt Einherjar</div></div>
+<nav><a href="#" onclick="show('welcome',this)">Willkommen</a><a href="#" onclick="show('s1',this)">Übung 1</a><a href="#" onclick="show('s2',this)">Übung 2</a><a href="#" onclick="show('s3',this)">Übung 3</a><a href="#" onclick="show('eval',this)">Auswertung</a></nav>
+</header>
+<main id="app"></main>
+<footer>Einherjar · In der nordischen Mythologie sind die Einherjar die Krieger, die in Walhalla täglich üben, damit sie am Tag von Ragnarök bereit sind. · interner Einsatz, Version 1.0 (Dezember 2026)</footer>
+
+<script>
+/* ================= SCENARIO ENGINE ================= */
+let state = {};
+const S = {s1:null,s2:null,s3:null};
+
+function init(){
+  S.s1 = {
+    id:'s1', num:'Übung 1', title:'Ransomware im Rathaus',
+    desc:'Dienstagvormittag – Tag des Zahlungslaufs mit Kassenabschluss.',
+    variant:'Tabletop, 90 Minuten · Krisenstab vollständig',
+    svg:'ransom',
+    brief:'Es ist Dienstag, 10:14 Uhr. Die EDV erhält einen EDR-Alarm (Sophos/Wazuh) auf TS02. Minuten später melden sich erste Nutzer: Dateien auf dem gemeinsamen Laufwerk lassen sich nicht mehr öffnen, Dateiendungen sind verändert. Auf einem Bildschirm im Büroservice erscheint eine Lösegeldforderung. Der Zahlungslauf für heute ist noch nicht abgesetzt, die Kassenabschlusszeit rückt näher.',
+    injekt:'Übungsleitung-Injektion: Eine Mitarbeiterin meldet, sie habe gestern eine Rechnung aus einer unbekannten Absenderadresse geöffnet.',
+    video:'<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/rMVeLDk4r-I" title="Was ist Ransomware?" allowfullscreen></iframe></div><p style="font-size:.85rem;color:#a99ed6">Video: „What is a Ransomware Attack?“ (Eye on Tech, YouTube). Ergänzend: BSI-Erklärmaterial „Ransomware“ auf bsi.bund.de. Hier kann auch eine echte eigene Videobotschaft des Übungsleiters ergänzt werden.</p>',
+    tasks:`<ul class="tasks">
+      <li>Festlegung der <strong>Störfallstufe (2 oder 3)</strong> nach Kap. 2 des Notfallhandbuchs</li>
+      <li><strong>Netztrennung:</strong> Umfang und Zeitpunkt der Segmentierung; physische Trennung der Backup-Repositories VEEAM01/veeam02, ipbs01 und Band-Bibliothek (Kap. 6.1)</li>
+      <li><strong>Meldepflichten</strong> bewerten: Erstmeldung binnen 24 h, 72-Stunden-Frist, Abschlussbericht – Rechtsstelle und Datenschutzbeauftragte einbinden</li>
+      <li><strong>Kommunikation:</strong> Personalinfo, Intranet, Öffentlichkeitsarbeit nur mit Freigabe der Krisenstab-Leitung</li></ul>`,
+    roles:['Krisenstab-Leitung (F. Meinecke)','IT-Koordination (M. Brecht)','IT-Sicherheit (M. Weppner)','Recht &amp; Datenschutz (U. Kleis)','Öffentlichkeitsarbeit (H. Haußfmann)','Finanzen (M. Brandt)','Personal (S. Wilke Pätzold)'],
+    first:'n1',
+    nodes:{
+      n1:{q:'Der EDV-Leiter meldet die Verschlüsselungsspuren. Krisenstab-Leitung: Wie reagieren Sie zuerst?',
+        opts:[
+          {t:'Stufe 2 festlegen, Krisenstab einberufen, EDV beginnt mit Analyse vor Netztrennung', d:'Erst Infos sammeln, dann handeln.', good:false, next:'nA',
+           fb:'Mit jedem verbleibenden Minutenzugriff können sich die Angreifer weiter ausbreiten – auch auf Backups. Das Handbuch (Kap. 6.1) ordnet Netztrennung bei bestätigtem Verschlüsselungsverdacht höchste Priorität zu.'},
+          {t:'Stufe 3 festlegen, sofortige Netztrennung der betroffenen Segmente und physische Isolation aller Backup-Repositories, dann Krisenstab komplett', d:'Kompromiss: hart eingreifen, aber Backups sichern.', good:true, next:'nB',
+           fb:'Richtig. Netztrennung stoppt die Ausbreitung, die physische Trennung (Stecker ziehen bei VEEAM01/veeam02, ipbs01, Band-Bibliothek) schützt die einzige Wiederanlauf-Basis.'},
+          {t:'Abwarten – EDV soll erst klären, ob es wirklich Ransomware ist', d:'Abwarten.', good:false, next:'nC',
+           fb:'Zeitverlust: Der Zahlungslauf droht auf kompromittierten Systemen abgesetzt zu werden, und die Verschlüsselung frisst sich weiter durch die Shares.'}]
+      },
+      nA:{q:'Die Analyse zeigt inzwischen: Weitere Laufwerke werden gerade verschlüsselt. Was nun?',
+        opts:[
+          {t:'Jetzt vollständig trennen und Backups isolieren', d:'Verspätete Korrektur.', good:true, next:'nB', fb:'Später als richtig wäre besser als nie – aber Sie haben der Ausbreitung wertvolle Zeit gegeben. Notieren Sie den Zeitverzug für die Auswertung.'},
+          {t:'Weiter analysieren, um den Verschlüsselungstyp zu identifizieren', d:'Forensik vor Stopp.', good:false, next:'nX', fb:'Die Ausbreitung ist schneller als jede Analyse. Ohne sauberen Wiederanlauf-Bestand droht die lösegeldpflichtige Sackgasse.'}]
+      },
+      nB:{q:'Backups sind physisch isoliert. Die Rechtsstelle fragt: Welche Meldepflichten sehen Sie?',
+        opts:[
+          {t:'Datenpanne über 72-Stunden-Frist an die/den Datenschutzbeauftragte(n) prüfen lassen; Erstmeldung nach § 8b BSIG an das BSI vorbereiten; Aufsicht informieren', d:'Volles Spektrum korrekt getaktet.', good:true, next:'nB2',
+           fb:'Korrekt: Bei personenbezogenen Daten im Spiel läuft die 72-Stunden-Frist (Art. 33 DSGVO), kommunale Kritischedienste melden nach BSIG. U. Kleis und die DSB koordinieren die Fristen.'},
+          {t:'Erst intern komplett klären, erst danach irgendwelche Meldungen', d:'Beruhigung vor Recht.', good:false, next:'nX',
+           fb:'Fristen laufen ab dem Kenntnisstand – nicht ab dem Ende der internen Klärung. Eine überschrittene 72-Stunden-Frist ist selbst meldepflichtig mit Begründung.'},
+          {t:'Presse zuerst informieren, damit die Gemeinde die Story kontrolliert', d:'ÖA ohne Freigabe.', good:false, next:'nX',
+           fb:'ÖA erfolgt nur mit Freigabe der Krisenstab-Leitung und nach Rechts-Prüfung (Kap. 8). Voreilige Pressekontakte während laufender Ermittlungen schaden.'}]
+      },
+      nB2:{q:'Übungsleitung-Injektion: Erpresser melden sich mit Lösegeldforderung in Bitcoin, Drohung mit Veröffentlichung der Bürgerdaten. Entscheidung?',
+        opts:[
+          {t:'Keine Verhandlung durch die Gemeinde; Kontakt nur über Rechtsstelle, Staatsanwaltschaft/LKA informieren, Zahlung ablehnen', d:'Linie halten, Behörden einbinden.', good:true, next:'nEnd',
+           fb:'Konservative, rechtssichere Linie: Kommunen zahlen grundsätzlich nicht; Strafverfolgung wird eingebunden; Kommunikation läuft allein über die Freigabe der Leitung.'},
+          {t:'Verhandeln und über Finanzen Budget für Lösegeld vorbereiten – Zahlung spart Wochen Wiederanlauf', d:'Pragmatismus.', good:false, next:'nEnd',
+           fb:'Auch wenn wirtschaftlich verlockend: Zahlung finanziert künftige Angriffe, bietet keine Garantie und ist juristisch heikel. Eine solche Entscheidung wäre jedenfalls Leitung + Recht + Finanzbehörde vorbehalten – in der Praxis: nein.'},
+          {t:'Öffentlich sofort „Alles ist weg, Daten vernichtet“ kommunizieren', d:'Panikkommunikation.', good:false, next:'nEnd',
+           fb:'Unwahre Panikmache verstärkt Bürgerverunsicherung und bindet die Hände für spätere, faktenbasierte Kommunikation.'}]
+      },
+      nC:{q:'Nach 40 Minuten steht fest: Mehrere Server sind verschlüsselt. Was folgt?',
+        opts:[
+          {t:'Netztrennung, Backup-Isolation, Stufe 3, Krisenstab, Meldelinien – jetzt alles parallel', good:true, next:'nB', d:'Aufholen mit vollem Paket.', fb:'Gutes Aufholen – alle Elemente kommen jetzt parallel. Der Verspätungsrückstand geht in die Auswertung ein.'},
+          {t:'Erst den Zahlungslauf retten, dann irgendetwas am Incident', good:false, next:'nX', d:'Betrieb vor Sicherheit.', fb:'Der Zahlungslauf auf kompromittierter Infrastruktur kann Betrugsmaschen der Angreifer bedienen (manipulierte Empfängerkonten). Betriebskontinuität heißt hier: Zahlungslauf STOPPEN.'}]
+      },
+      nX:{q:'Die Lage ist unübersichtlich, Backups könnten mitverschlüsselt sein. Wie sichern Sie den Wiederanlauf?',
+        opts:[
+          {t:'Band-Bibliothek (Offline) prüfen – physisch getrennte Medien sind letzte Hoffnung', d:'Fallback Offline-Medien.', good:true, next:'nEnd', fb:'Richtig: Offline-/Air-Gap-Medien (Band) sind typischerweise die letzte intakte Kopie. Genau dafür wird die physische Isolation (Kap. 6.1) gefordert.'},
+          {t:'Doch an die Erpresser wenden, um Schlüssel zu kaufen', d:'Rückfall in Zahlungsoption.', good:false, next:'nEnd', fb:'Sie geben der Erpressung nach – siehe vorherige Bewertung. Für die Auswertung: Eskalation der Wehrlosigkeit.'}]
+      },
+      nEnd:{q:'Letzte Entscheidung: Auftakt der Öffentlichkeitsarbeit in den ersten 24 Stunden?',
+        opts:[
+          {t:'Interne Info an alle Beschäftigten (Intranet/E-Mail-Verteiler) + kurze Faktendarstellung auf der Gemeindewebsite („IT-Zwischenfall, Systeme in geordneter Wiederherstellung“)', d:'Ruhig, wahr, dosiert.', good:true, next:'done',
+           fb:'Gute Balance: Belegschaft ist informiert, Öffentlichkeit erhält Fakten ohne Panik; Details bleiben der Ermittlung vorbehalten.'},
+          {t:'Totalschweigen bis zur vollständigen Wiederherstellung', d:'Informationssperre.', good:false, next:'done', fb:'Gerüchte füllen jedes Kommunikationsvakuum. Lokale Presse berichtet trotzdem – dann unkontrolliert.'},
+          {t:'Großangelegte Pressekonferenz mit technischen Details', d:'Overkill mit Risiko.', good:false, next:'done', fb:'Technische Details helfen Angreifern und erzeugen Erwartungen, die Sie in der Krise nicht steuern können.'}]
+      }
+    }
+  };
+
+  S.s2 = {
+    id:'s2', num:'Übung 2', title:'Standortausfall Rathaus',
+    desc:'Brand im Rathaus am Wochenende – am Montag 07:30 ist das Gebäude unbetretbar.',
+    variant:'Tabletop, 90 Minuten · Krisenstab + Bauhof + Bürgerservice',
+    svg:'fire',
+    brief:'Sonntagabend: Brand im Rathaus. Das Gebäude ist am Montag 07:30 unbetretbar, der Serverraum nicht erreichbar. Die Außenstelle Gadenstedt ist intakt (DC GS01, GS15 SQL, GS21 Fachanwendungen, GTS01 Terminalserver, OPSI02, veeam02). Rund 90 Beschäftigte stehen vor verschlossenen Türen, der Bürgerverkehr beginnt um 08:00.',
+    injekt:'Übungsleitung-Injektion: Die Feuerwehr teilt mit, dass der Serverraum mit Löschwasser in Berührung kam – Zeitrahmen für Zugriff unbekannt.',
+    video:'<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/eyyogKy3tW0" title="Videobotschaft Vorfall" allowfullscreen></iframe></div><p style="font-size:.85rem;color:#a99ed6">Hinweis: Hier ist idealerweise eine echte Videobotschaft der Übungsleitung (z.&nbsp;B. Baurat vor dem Szenario-Rathaus) eingebettet – Field-Placeholder. Nachricht über die Feuerwehr vor Ort kann hier zusätzlich verlinkt werden.</p>',
+    tasks:`<ul class="tasks">
+      <li><strong>Wiederanlauf-Reihenfolge</strong> nach Kap. 7.2: Welche Kerndienste lassen sich aus Gadenstedt versorgen, was muss aus Backups (veeam02) neu aufgebaut werden?</li>
+      <li><strong>Ersatzarbeitsplätze</strong> organisieren: Gadenstedt (~30 Plätze), Bauhof-Büro (8 Plätze) – Baurat/Gebäude (Kap. 6.4)</li>
+      <li><strong>Bürgerverkehr</strong> in den Papier-Notbetrieb überführen (Kap. 8) – Bürgerservice</li>
+      <li><strong>Kommunikation</strong> an Belegschaft und Öffentlichkeit; Abstimmung Feuerwehr/Schadenslage über den Baurat</li></ul>`,
+    roles:['Krisenstab-Leitung (F. Meinecke)','IT-Koordination (M. Brecht)','Gebäude/Standorte (M. Köster)','Bürgerservice (B. Gerstmann)','Personal (S. Wilke Pätzold)','ÖA (H. Haußfmann)','Finanzen (M. Brandt)'],
+    first:'m1',
+    nodes:{
+      m1:{q:'Montag 07:35. Das Rathaus ist gesperrt. Was ist Ihre erste Priorität?',
+        opts:[
+          {t:'Belegschaft informieren (Sammelstellen/Homeoffice-Anordnung für alle, die es technisch können); Bürgerinfo an Türen und auf Website', d:'Menschen zuerst, dann Systeme.', good:true, next:'mB',
+           fb:'Richtig: Personal/Einsatzfähigkeit geht dem technischen Wiederanlauf voraus. Ohne klare Ansage am Montagmorgen entsteht Chaos am Tor.'},
+          {t:'Sofort Server aus Gadenstedt hochfahren und Dienste rekonstruieren, Belegschaft später', d:'Technik zuerst.', good:false, next:'mA',
+           fb:'Technisch richtig gedacht – aber die ~90 Beschäftigten wissen nicht, wohin. IT-Koordination kann das dennoch parallel delegiert starten, die Personalinfo darf nicht warten.'},
+          {t:'Pressekonferenz für 09:00 ansetzen', d:'ÖA zuerst.', good:false, next:'mC',
+           fb:'Vor der ersten Belegschafts- und Bürgerinfo ist eine PK zu früh – Sie hätten nichts Konkretes zu sagen (Kap. 8).'}]
+      },
+      mA:{q:'Beim Hochfahren in Gadenstedt fehlen AD/DNS-Synchronisation (Rathaus-DC ausgefallen). Wie lösen Sie das?',
+        opts:[
+          {t:'GS01 als PDC-Master promoten/prüfen (war bereits letzter bekannter DC), DHCP/DNS aus GS25 aktivieren, Terminalserver GTS01 für Homeoffice-Zugriff freigeben', d:'Gadenstedt trägt.', good:true, next:'mB',
+           fb:'Korrekt – genau diese Architektur (doppelte Infrastrukturdienste Rathaus/Gadenstedt, Kap. 7) ist der Grund für die Außenstelle.'},
+          {t:'Auf Cloud-Dienste ausweichen und Hotfailover beim Hosting-Provider anfragen', d:'Externer Fallback.', good:false, next:'mX',
+           fb:'Machbar, aber: Die kritischen Fachanwendungen (H&H, DMS, WINOWIG) liegen teilweise bei der HannIT oder lokal – der externe Fallback adressiert nicht das Kernproblem und kostet wertvolle Zeit.'}]
+      },
+      mB:{q:'Bürgerdienst 08:00: Besucher stehen vor verschlossenen Türen. Entscheiden Sie für den Bürgerservice:',
+        opts:[
+          {t:'Papier-Notbetrieb am Bauhof/auf dem Vorplatz mit Aushängen, Ausweisdienste und Notbestellung mit minimalen Belegen; Online-Terminalbuchung hin auf GTS01', d:'Notbetrieb nach Kap. 8.', good:true, next:'mD',
+           fb:'Genau der Papier-Notbetrieb aus Kap. 8: Service bleibt erreichbar, begrenzte Leistungsfähigkeit wird transparent kommuniziert.'},
+          {t:'Bürgerdienst komplett für die Woche absagen', d:'Stillstand.', good:false, next:'mX',
+           fb:'Für Passanten, Standesamtstermine und Sozialleistungen bricht alles weg. Der minimale Notbetrieb ist Pflicht, nicht Kür.'},
+          {t:'Bürger warten lassen bis zum Serverraum-Zugriff (Frist unklar), dazwischen virtuelle Termine', d:'Blockade abwarten.', good:false, next:'mX',
+           fb:'Die Löschwassersituation macht den Zeitrahmen unplanbar – ein Buffet auf unbestimmte Zeit ist keine organisation. Lösung.'}]
+      },
+      mD:{q:'Injektion: Die Kassenführung meldet – bargeldlose Zahlungen funktionieren nicht, da Kassenserver im Rathaus stehen. Standesamt hat heute 2 Trauungen. Entscheidung?',
+        opts:[
+          {t:'Kassenabschluss auf Papier umstellen (Notkassenbuch aus dem Notfallkoffer), Trauungen in Gadenstedt/Friedhofskapelle verschieben, Paare telefonisch informieren', d:'Notbetrieb greift.', good:true, next:'mE',
+           fb:'So sieht kleinräumiger Notbetrieb aus: Papierprozesse sind vorbereitet (Kap. 8), Standesamt koordiniert mit Personal die Alternative.'},
+          {t:'Trauungen absagen und auf Wiederherstellung hoffen', d:'Unnötige Härte.', good:false, next:'mE',
+           fb:'Verschieben statt absagen – Lebensereignisse sind sensibel, die Öffentlichkeitswirkung einer Absage wäre erheblich.'}]
+      },
+      mC:{q:'Nach der Belegschaftsinfo: Struktur der PK um 09:00?',
+        opts:[
+          {t:'Leitung spricht Fakten (Brand, Gebäude gesperrt, Notbetrieb läuft, Krippendienst erreichbar), Technische Details/Firewall-Ursache bleiben außen', d:'Klare Facts.', good:true, next:'mB2',
+           fb:'Richtig: Fakten, next steps, Ansprechpartner – keine Spekulation über Ursachen während laufender Ermittlung.'},
+          {t:'Baurat führt die PK und geht auf mutmaßliche Brandursache ein', d:'Spekulieren.', good:false, next:'mB2',
+           fb:'Spekulation über die Ursache vor Abschluss der Ermittlungen ist riskant – keine Vermutungen öffentlich.'}]
+      },
+      mB2:{q:'Wiederanlauf-Reihenfolge: Was kommt zuerst?',
+        opts:[
+          {t:'1. AD/DNS (GS01) 2. Zahlungsverkehr/Kasse (S15-Ersatz/GS15) 3. H&H (S07) 4. DMS (S23) – gemäß RTO-Liste Kap. 7', d:'RTO-Liste stringent.', good:true, next:'mE',
+           fb:'Korrekt: Die RTO-Reihenfolge aus Kapitel 7 ist genau für diesen Fall aufgestellt.'},
+          {t:'Erst Bürodienste/E-Mail, danach Fachanwendungen', d:'Komfort vor Kernaufgaben.', good:false, next:'mE',
+           fb:'E-Mail ist wichtig, aber Kasse, H&H und DMS haben kürzere RTOs – die Liste aus Kap. 7.2 ist priorisiert.'}]
+      },
+      mE:{q:'Injektion: Feuerwehr meldet um 11:00 – Serverraum betretbar, aber Wasserschäden an 2 Racks. Rückfrage: Rechenzentrentaufbau extern prüfen?',
+        opts:[
+          {t:'Ja: Kurzfristig Prüfarzt der Hardware (BSI/Hersteller), betroffene Server aus veeam02 auf übrige Hardware/VM-Host in Gadenstedt restaurieren, Ersatzhardware beantragen (Finanzen/Notbestellung über Kasse)', d:'Restore + Beschaffung parallel.', good:true, next:'done',
+           fb:'Guter Gesamtverlauf: Restore aus veeam02, Beschaffung über die Notbestell-Konvention (Denise Müller/Kasse), Zahlen wirtschaftlich vertretbar.'},
+          {t:'Nein: Alles wieder ans Netz, wir brauchen die Systeme heute', d:'Kurzschlussrisiko!', good:false, next:'done',
+           fb:'Wassergeschädigte Hardware darf nicht blind ans Netz – Kurzschluss-/Korrosionsrisiko auch für Netz-Backend. Trocknung/Prüfung zuerst.'}]
+      },
+      mX:{q:'Rückbesinnung: Was ist jetzt die wichtigste Einzelmaßnahme?',
+        opts:[
+          {t:'Belegschaft organisieren und Wiederanlauf nach RTO-Liste starten', d:'Zurück auf Kurs.', good:true, next:'mB2', fb:'Gute Korrektur – das Proper-Laufwerk Back on track.'},
+          {t:'Warten auf Gebäudeklärung', d:'Passivität.', good:false, next:'mB2', fb:'Passivität verlängert den Ausfall unnötig. Wiederanlauf beginnt mit dem, was da ist: Gadenstedt.'}]
+      },
+      done:{final:true}
+    }
+  };
+
+  S.s3 = {
+    id:'s3', num:'Übung 3', title:'Stromausfall + Alarmierungslücke',
+    desc:'Stromausfall im Rathaus bei laufendem Betrieb – parallel Brandgeruch im Treppenhaus.',
+    variant:'Laufender Betrieb, 60–90 Minuten · Krisenstab + Bauhof',
+    svg:'power',
+    brief:'Donnerstag 10:20: Stromausfall im gesamten Rathaus. USV überbrückt (geschätzte Haltezeit 20 Minuten). Parallel meldet eine Sachbearbeiterin Brandgeruch im Treppenhaus. Kritisch: Die technische Brandalarmierung ist NICHT verknüpft – GISBO alarmiert nur manuell über die Alarmierungs-PCs, die mit dem Strom ausfallen.',
+    injekt:'Übungsleitung-Injektion: Die Netzbetreiberin meldet „Netzstörung, Wiederanlauf frühestens 2 Stunden“. Der Brandgeruch wird stärker.',
+    video:'<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/eyyogKy3tW0" title="Videobotschaft Vorfall" allowfullscreen></iframe></div><p style="font-size:.85rem;color:#a99ed6">Hinweis: Ideal ist hier eine echte Videobotschaft (z.&nbsp;B. Simulation „Innentelefonat“ der Alarmzentrale). Frei verfügbar zusätzlich: BSI-Materialien zur Notfallvorsorge (bsi.bund.de).</p>',
+    tasks:`<ul class="tasks">
+      <li><strong>Priorisierte Herunterfahrreihenfolge</strong> festlegen (AD01/AD02, S15/GS15 SQL, S07 H&H, S23 DMS) – IT-Koordination (Kap. 6.2)</li>
+      <li><strong>Manuelle Alarmierung</strong> ohne PC/Netz/Telefonie sicherstellen: Hilferuf-Kette, Notruf 112, Hausalarm – Baurat/Bauhof/Brandschutz</li>
+      <li><strong>Maßnahme ableiten:</strong> Prüfung einer technischen Verknüpfung der Brandalarmierung (Erkenntnis in die Verbesserungsmaßnahmen, Kap. 9)</li>
+      <li><strong>Protokollführung</strong> nach Anhang C inklusive Übergabe an Bauhof/Bauhalle</li></ul>`,
+    roles:['Krisenstab-Leitung (F. Meinecke)','IT-Koordination (M. Brecht)','Gebäude/Brandschutz (M. Köster, N. Schulte)','Personal (S. Wilke Pätzold)','Recht (U. Kleis)'],
+    first:'p1',
+    nodes:{
+      p1:{q:'USV hält noch ~20 Minuten, Brandgeruch steigt. Die Glaskanone der Entscheidungen: Was zuerst?',
+        opts:[
+          {t:'Evakuierung einleiten (Hausalarm händisch/mündlich) und Gebäude räumen lassen; parallel EDV: kontrollierte Herunterfahrliste nach Kap. 6.2 abarbeiten', d:'Menschen raus, Server sauber runter.', good:true, next:'pB',
+           fb:'Genau richtig: Menschenschutz vor Technik. Die kontrollierte Reihenfolge (AD → SQL → H&H → DMS) bewahrt Konsistenz für den Wiederanlauf.'},
+          {t:'Erst Server sauber herunterfahren, Evakuierung, wenn Brandalarm offiziell ausgelöst wird – der aber wegen Stromausfall gar nicht auslöst!', d:'Technik-Falle.', good:false, next:'pA',
+           fb:'Abfangen: Die technische Alarmierung liegt mangels Verknüpfung STILL. Das ist der Kern dieser Übung. Menschenrettung zuerst (Leben vor Sache).'},
+          {t:'Abwarten, ob der Geruch „was wird“', d:'Riskantes Zögern.', good:false, next:'pC',
+           fb:'Bei Rauchentwicklung zählt jede Minute. Abwarten kostet Evakuierungszeit und bringt keine Information, die die Entscheidung ändert.'}]
+      },
+      pA:{q:'Die Server stehen noch an. Wiederherfahrliste im USV-Reststrom – wie priorisieren?',
+        opts:[
+          {t:'AD01/AD02 → S15/GS15 (SQL) → S07 (H&H) → S23 (DMS); Alles andere direkt hart aus', d:'Kernfolge der Reihenfolge.', good:true, next:'pB2',
+           fb:'Korrekt – exakt die Priorisierung aus Kap. 6.2/Übung 3 des Handbuchs.'},
+          {t:'Alles sofort hart abschalten – Strom sparen', d:'Brutal aber effektiv?', good:false, next:'pX',
+           fb:'Hartes Abschalten riskiert Datenbankinkonsistenz (SQL/Exchange/DMS) und verlängert den Wiederanlauf deutlich.'}]
+      },
+      pB:{q:'Gebäude ist geräumt. Der Hausalarm hat NICHT automatisch ausgelöst – wie Alarmieren Sie die Feuerwehr?',
+        opts:[
+          {t:'Notruf 112 über Mobiltelefone, Bauhof als Infopoint am Sammelplatz, Hilferuf-Kette über Festnetz der Nachbargebäude/Bauhalle', d:'Redundante Wege nutzen.', good:true, next:'pB2',
+           fb:'Genau das ist die manuelle Alarmierungskette, die GISBO mangels Verknüpfung erfordert – Protokollführung (Anhang C) dokumentiert die Timeline für die Auswertung.'},
+          {t:'Auf die Brandmeldeanlage warten – die springt doch sicher an?', d:'Verlass auf Technik, die fehlt.', good:false, next:'pX',
+           fb:'Nein: Die BMA ist an die ausgefallene Technik gekoppelt (GISBO-Alarmpcs ohne Strom). Nur der manuelle Weg funktioniert.'}]
+      },
+      pB2:{q:'Injektion: Netzprovider meldet 2 Stunden Stillstand. USV nicht ausreichend. Personal frage: Heimgang oder Sammelstelle?',
+        opts:[
+          {t:'Homeoffice-Tag für Beschäftigte mit Notebook/Akku, Sammelplatz mit Info-Hinweis, Rückkehr nur nach Freigabe; Bürgertelefon über Infothek mobil', d:'Geordnet verteilen.', good:true, next:'pD',
+           fb:'Pragmatisch und sicher: Gebäude bleibt tabu, Arbeit geht weiter, Infothek fängt Bürgeranrufe ab.'},
+          {t:'Alle im Bauhof-Büro einsperren und dort Arbeitsplätze improvisieren', d:'Eng und unsicher.', good:false, next:'pD',
+           fb:'8 Plätze im Bauhof-Büro sind Notfalllösung für wenige – nicht für den ganzen Stab während eines Brandszenarios am gleichen Grundstück.'}]
+      },
+      pD:{q:'Brandgeruch konkretisiert sich zu Schwelbrand in der Elektroverteilerdurchklemmung. Baurat/Bauhof entscheiden?',
+        opts:[
+          {t:'Feuerwehr ist längst unterwegs (112), Zugang nur Feuerwehr, Bauhof sperrt Zufahrten, keine eigenen Löschange an Verteilern', d:'Profis lassen arbeiten.', good:true, next:'pE',
+           fb:'Richtig: Keine Eigenlöschung an elektrischen Verteilern – Feuerwehr übernimmt, Bauhof sichert Umfeld und Übergabe an die Bauhalle.'},
+          {t:'Bauhof löscht selbst mit Handlöscher am Verteiler', d:'Eigeninitiative am falschen Objekt.', good:false, next:'pE',
+           fb:'Unter Strom unkontrolliert löschen ist gefährlich und kann stärkeren Schaden verursachen – Feuerwehr ist die richtige Instanz.'}]
+      },
+      pE:{q:'Strom kehrt nach 2:10 h zurück. Wie starten Sie wieder an?',
+        opts:[
+          {t:'Gebäudefreigabe erst nach Feuerwehr/Brandschau; dann Kontrolle USV/GISBO, Systeme in Reihenfolge wieder hochfahren, Protokoll abschließen, Verbesserungsmaßnahme „technische Verknüpfung BMA“ festzurren', d:'Geordneter Rückweg.', good:true, next:'done',
+           fb:'Vorbildlich: Freigabe, technischer Restart nach Reihenfolge, Dokumentation – und die zentrale Erkenntnis (Alarmierungslücke!) wird als Maßnahme festgeschrieben (Kap. 9).'},
+          {t:'Alle sofort wieder ins Haus, Rechner an, weiterarbeiten', d:'Zu schnell.', good:false, next:'done',
+           fb:'Ohne Brandschau kein Betreten. Und ohne protokollierte Übergabe (Anhang C) verliert die Übung ihren Erkenntniswert.'}]
+      },
+      pC:{q:'Jetzt handeln: Was ist der erste Schritt?',
+        opts:[
+          {t:'Evakuierung + manuelle Alarmierung starten, parallel geordnetes Herunterfahren', d:'Aufholen.', good:true, next:'pB', fb:'Gute Korrektur – aber Verspätung notieren.'},
+          {t:'Erst verifizieren, ob wirklich etwas brennt', d:'Weitere Verzögerung.', good:false, next:'pX', fb:'Der Geruch allein rechtfertigt die Evakuierung. Verifikation auf Kosten der Fluchtzeit ist gefährlich.'}]
+      },
+      pX:{q:'Letzte Chance, den Schaden zu begrenzen:',
+        opts:[
+          {t:'Manuelle Alarmierung (112 + Hilferuf-Kette) und geordnetes Herunterfahren nach Liste', d:'Notfallprogramm.', good:true, next:'done', fb:'Besser spät als nie – die Verspätungen landen in der Auswertung.'},
+          {t:'Abwarten bis USV leer', d:'Kollisionskurs.', good:false, next:'done', fb:'Mit leerer USV fallen Systeme unkontrolliert aus – Datenverlustrisiko und keinerlei Alarmierung in der Zwischenzeit.'}]
+      },
+      done:{final:true}
+    }
+  };
+}
+
+/* ---------- rendering ---------- */
+const SVGS = {
+ ransom:`<svg viewBox="0 0 400 170" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gr1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1554"/><stop offset="1" stop-color="#12081f"/></linearGradient></defs><rect width="400" height="170" fill="url(#gr1)"/><rect x="60" y="30" width="280" height="110" rx="8" fill="#1a1030" stroke="#6d4aff" stroke-width="2"/><path d="M140 55 L250 55 L270 75 L270 115 L140 115 Z" fill="none" stroke="#e05252" stroke-width="3"/><text x="205" y="100" font-size="26" text-anchor="middle" fill="#e05252" font-family="monospace">LOCKED</text><circle cx="330" cy="45" r="10" fill="#e05252"/><path d="M330 40 v6 M330 49 v2" stroke="#fff" stroke-width="2"/></svg>`,
+ fire:`<svg viewBox="0 0 400 170" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gr2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1230"/><stop offset="1" stop-color="#160a1c"/></linearGradient></defs><rect width="400" height="170" fill="url(#gr2)"/><rect x="70" y="60" width="260" height="90" fill="#241630"/><polygon points="70,60 200,25 330,60" fill="#3b1f44"/><rect x="185" y="105" width="30" height="45" fill="#0e0716"/><path d="M118 95 c8-18 12-22 10-34 c12 8 18 20 14 34 c6-4 8-10 8-10 c4 12-2 26-16 26 c-14 0-20-8-16-16Z" fill="#ffb347" opacity="0.95"/><path d="M282 95 c8-18 12-22 10-34 c12 8 18 20 14 34 c6-4 8-10 8-10 c4 12-2 26-16 26 c-14 0-20-8-16-16Z" fill="#e05252" opacity="0.9"/></svg>`,
+ power:`<svg viewBox="0 0 400 170" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gr3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0e2140"/><stop offset="1" stop-color="#101a33"/></linearGradient></defs><rect width="400" height="170" fill="url(#gr3)"/><polygon points="196,20 156,95 186,95 176,150 246,72 212,72 226,20" fill="#ffb347" stroke="#ffd98a" stroke-width="2"/><path d="M60 40 l40 0 m15 0 l40 0 m15 0 l40 0 m15 0 l40 0 m15 0 l40 0" stroke="#4d6fa8" stroke-width="3" stroke-dasharray="8 6"/></svg>`
+};
+
+function stateOf(id){ if(!state[id]) state[id]={cur:S[id].first, log:[]}; return state[id]; }
+function headerSVG(kind){ return SVGS[kind]||SVGS.ransom; }
+
+function viewWelcome(){ return `
+<div class="hero">
+<h2>EINHERJAR</h2>
+<p><strong>Krisenstab-Übungsplattform der Gemeinde Ilsede</strong> – in der nordischen Mythologie sind die Einherjar die Krieger, die in Walhalla jeden Tag üben, damit sie am Tag von Ragnarök bereit sind. Genau dafür steht diese Plattform: Wir üben den Ernstfall, bevor er eintritt.</p>
+<p>Hier kannst du alle drei Basisszenarien aus Kapitel 9.1 des IT-Notfallhandbuchs (Bifröst v0.4) digital durchspielen: Zu jeder Lage erhältst du Entscheidungsoptionen. Deine Wahl bestimmt den weiteren Verlauf – und am Ende zeigt die Auswertung, welchen Weg du eingeschlagen hast und welche Folgen er gehabt hätte.</p>
+</div>
+<div class="sc-cards">
+${['s1','s2','s3'].map(k=>{const s=S[k];return `<a class="scard" href="#" onclick="show('${k}',this)">${headerSVG(s.svg)}<div class="pad"><span class="badge">${s.num}</span><span class="badge">${s.variant.split('·')[0]}</span><h3>${s.title}</h3><p style="font-size:.9rem;color:#b8aee8;margin-top:.4rem">${s.desc}</p></div></a>`}).join('')}
+</div>
+<div class="card"><h3>So läuft eine Übung ab (Standardablauf, Kap. 9.2)</h3><ol class="timeline" style="margin-left:1.2rem"><li>Vorbereitung &amp; Einladung mit Rollenkarten (Übungsleitung M. Brecht)</li><li>Briefing: real entscheiden, protokollieren</li><li>Simulation: Entscheidungen nach Kap. 6–8, Injektionen durch die Übungsleitung</li><li>Protokoll nach Anhang C, Direkt-Nachbesprechung, Auswertung binnen 10 Arbeitstagen</li></ol></div>
+`;}
+
+function nodeHTML(sid){
+  const s=S[sid], st=stateOf(sid);
+  if(st.cur==='done'||(S[sid].nodes[st.cur]&&S[sid].nodes[st.cur].final)) return evalView(sid,false);
+  const n=S[sid].nodes[st.cur];
+  return `<div class="card"><span class="badge">${s.num}</span><span class="badge">${s.variant}</span><h2 style="margin:.6rem 0">${s.title}</h2></div>
+  <div class="step"><strong>📄 Lagebild:</strong><br>${s.brief}</div>
+  ${headerSVG(s.svg)}
+  <div class="card">${s.video}</div>
+  <div class="card"><h3>📋 Ausführliche Aufgabenstellung</h3>${s.tasks}<p><strong>Angesprochene Krisenstab-Funktionen:</strong><br>${s.roles.map(r=>`<span class="role-tag">${r}</span>`).join(' ')}</p></div>
+  ${st.log.length?`<div class="step" style="border-color:var(--amber)"><strong>⚠️ Injektion / Ereignis:</strong><br>${s.injekt}</div>`:''}
+  <div class="step"><h3 style="margin-bottom:.6rem">❓ ${n.q}</h3>
+  ${n.opts.map((o,i)=>`<button class="opt" onclick="choose('${sid}',${i})">${o.t}<small>${o.d}</small></button>`).join('')}</div>
+  ${st.log.length?`<div class="card"><h3>Ihr Pfad bisher:</h3><ol class="timeline" style="margin-left:1.2rem">${st.log.map(l=>`<li>${l.q}<br><strong>${S[sid].nodes[l.node].opts[l.i].t}</strong> ${l.good?'<span class="ok">✓</span>':'<span class="bad">✗</span>'}</li>`).join('')}</ol></div>`:''}
+  `;
+}
+
+function choose(sid,i){
+  const st=stateOf(sid), n=S[sid].nodes[st.cur], o=n.opts[i];
+  st.log.push({node:st.cur, q:n.q, i:i, good:o.good});
+  st.cur=o.next;
+  render(sid);
+}
+
+function evalView(sid,fromNav){
+  const s=S[sid], st=stateOf(sid);
+  const goodCount=st.log.filter(l=>l.good).length, total=st.log.length;
+  let headline, color, story='';
+  if(total===0){story='<p>Sie haben diese Übung noch nicht gespielt.</p><button class="cta" onclick="restart(\''+sid+'\')">Übung starten</button>'; headline='Noch nicht gespielt'; color='var(--amber)';}
+  else if(goodCount===total){headline='Mustersolldurchlauf – so wie es im Handbuch steht'; color='var(--green)'; story='Alle Entscheidungen lagen auf der im Notfallhandbuch vorgesehenen Linie. Krise souverän gemeistert.';}
+  else if(goodCount>=total-2){headline='Solider Durchlauf mit Verbesserungspotenzial'; color='var(--amber)'; story='Insgesamt beherrscht, aber einzelne Entscheidungen haben Zeit oder Optionen gekostet. Genau hier setzt die Nachbesprechung an.';}
+  else{headline='Krisenhafter Verlauf – erhebliche Auswirkungen'; color='var(--red)'; story='Mehrere zentrale Entscheidungen wichen vom Handbuch ab. In einer echten Lage wären Folgekosten, Ausfallzeiten und Reputationsschäden deutlich höher gewesen.';}
+  const impacts = st.log.filter(l=>!l.good).map(l=>{
+    const m={'n1':'Verspätete Netztrennung: Ausbreitung auf weitere Systeme möglich, Backups gefährdet.','nA':'Analyse vor Stopp: Verschlüsselung lief weiter – Wiederanlauf-Basis geschwächt.','nB':'Meldefristen (24h/72h) gefährdet: Ordnungswidrigkeiten möglich, Aufsichtsdruck.','nB2':'Zahlung/Kommunikationsfehler: Eskalation der Erpressung, rechtliche und Reputationsrisiken.','nC':'Zahlungslauf auf kompromittierter Infrastruktur: Betrugsrisiko, Haftung.','nX':'Ohne Offline-Backup: Wiederanlauf nur gegen Lösegeld oder monatelanger Rebuild.','m1':'Uninformierte Belegschaft: Chaos am Montagmorgen, keine Struktur im Homeoffice.','mA':'Fehlende Infrastruktur aus Gadenstedt: Dienste bleiben offline.','mB':'Bürgerverkehr komplett dicht: Unmut, Ausfälle bei sensiblen Terminen.','mB2':'RTO-Liste ignoriert: Kernaufgaben später wieder verfügbar als nötig.','mD':'Trauungsabsagen/Kassenstillstand: Verwaltungsversagen sichtbar nach außen.','mC':'Spekulation über Brandursache: Haftungsrisiko, Vertrauensverlust.','mE':'Wassergeschädigte Hardware ans Netz: Folgeschäden, doppelter Ausfall.','mX':'Passivität: Ausfallzeit verlängert sich unnötig.','p1':'Evakuierung verzögert: Menschenleben gefährdet – schwerwiegendste Folgekategorie.','pA':'Hartes Abschalten: Datenbankinkonsistenz, tagelanger Wiederanlauf.','pB':'Verlassen auf defekte Alarmkette: Späte Feuerwehranrückung, größerer Brandschaden.','pB2':'Ungeordnetes Personalprocedere: Produktivitätsverlust, Unmut.','pD':'Eigenlöschung am Verteiler: Gefährdung, möglicherweise höhere Schäden.','pE':'Betreten ohne Freigabe/ohne Protokoll: Sicherheits- und Haftungsrisiken.'};
+    return m[l.node]||'Abweichung vom Handbuch mit Folgeauswirkungen.';
+  });
+  return `<div class="card"><span class="badge">${s.num}</span><h2 style="margin:.6rem 0">Auswertung: ${s.title}</h2></div>
+  ${headerSVG(s.svg)}
+  <div class="step"><h3 style="color:${color}">${headline}</h3><p>${story}</p>
+  ${total?`<table><tr><th>Kriterium</th><th>Ergebnis</th></tr>
+  <tr><td>Treffsicherheit der Entscheidungen</td><td>${goodCount}/${total} ${goodCount===total?'<span class="ok">✓</span>':''}</td></tr>
+  <tr><td>Gewählter Lösungsweg</td><td>${st.log.map(l=>'→ '+S[sid].nodes[l.node].opts[l.i].t).join('<br>')}</td></tr>
+  <tr><td>Auswirkungen Ihrer Abweichungen</td><td>${impacts.length?impacts.join('<br>'):'<span class="ok">Keine – vollständige Übereinstimmung mit dem Notfallhandbuch.</span>'}</td></tr>
+  </table>
+  <div class="card"><h3>Empfehlung für die Nachbesprechung (Kap. 9.2)</h3><ul class="timeline" style="margin-left:1.2rem"><li>Zwischenfälle/Abweichungen im Krisenstab besprechen (Direkt-Nachbesprechung 20–30 Min.)</li><li>Offene Punkte ins Protokoll nach Anhang C</li><li>Maßnahmenliste mit Verantwortlichen und Terminen (Übungsleitung, binnen 10 Arbeitstagen)</li></ul></div>
+  <button class="cta" onclick="restart('${sid}')">Übung erneut spielen</button>`:''}
+  </div>`;
+}
+
+function restart(sid){ state[sid]=null; render(sid); }
+
+/* ---------- router ---------- */
+const SECTIONS=['welcome','s1','s2','s3','eval'];
+function show(id,el){ location.hash=id; }
+function render(sid){
+  const app=document.getElementById('app');
+  document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));
+  const idx=SECTIONS.indexOf(sid);
+  if(idx>=0) document.querySelectorAll('nav a')[idx].classList.add('active');
+  if(sid==='eval'){
+    app.innerHTML=`<div class="card"><h2>Gesamtauswertung aller Übungen</h2><p>Ihre durchgespielten Wege und Auswirkungen im Vergleich:</p></div>`+
+      ['s1','s2','s3'].map(k=>`<div class="card">${evalView(k,true)}</div>`).join('');
+    return;
+  }
+  app.innerHTML = sid==='welcome'?viewWelcome():nodeHTML(sid);
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1); render(SECTIONS.includes(h)?h:'welcome');});
+init();
+render(location.hash&&SECTIONS.includes(location.hash.slice(1))?location.hash.slice(1):'welcome');
+</script>
+</body>
+</html>
